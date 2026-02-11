@@ -1,0 +1,62 @@
+# Example Configuration for Financial Time-Series ML Experiment
+# This is a minimal working example for demonstration purposes.
+
+experiment:
+  name: "example_baseline"
+  description: "Baseline experiment demonstrating the kit structure"
+  author: "user"
+  version: "0.1.0"
+
+data:
+  manifest: "data/manifests/example_manifest.yaml"
+  train_start: "2020-01-01"
+  train_end: "2022-12-31"
+  validation_start: "2023-01-01"
+  validation_end: "2023-06-30"
+  test_start: "2023-07-01"
+  test_end: "2023-12-31"
+  gap_days: 1  # Gap between train/validation/test to prevent leakage
+
+features:
+  columns:
+    - name: "returns_1d"
+      type: "numeric"
+      description: "1-day log returns"
+      lookback: 1
+    - name: "returns_5d"
+      type: "numeric"
+      description: "5-day log returns"
+      lookback: 5
+    - name: "volatility_20d"
+      type: "numeric"
+      description: "20-day rolling volatility"
+      lookback: 20
+    - name: "sma_ratio"
+      type: "numeric"
+      description: "Ratio of price to 20-day SMA"
+      lookback: 20
+  target:
+    name: "future_return_5d"
+    type: "regression"
+    horizon: 5
+    description: "5-day forward return"
+
+model:
+  type: "ridge_regression"
+  params:
+    alpha: 1.0
+    fit_intercept: true
+    random_state: 42
+
+evaluation:
+  metrics:
+    - "mse"
+    - "mae"
+    - "r2"
+    - "ic"  # Information Coefficient (correlation)
+  cv_folds: 5
+  cv_method: "expanding_window"
+
+output:
+  save_predictions: false  # Set to true to save predictions CSV
+  prediction_format: "parquet"  # or "csv"

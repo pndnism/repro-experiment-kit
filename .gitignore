@@ -1,0 +1,112 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.pydevproject
+.settings/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# Data files - NEVER commit raw data
+data/raw/
+data/processed/
+data/external/
+*.csv
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pickle
+*.pkl
+
+# But keep manifests
+!data/manifests/
+
+# Run outputs - can be large
+runs/
+!runs/.gitkeep
+
+# Model artifacts
+models/*.pkl
+models/*.joblib
+models/*.pt
+models/*.h5
+*.onnx
+
+# Reports (generated)
+reports/*.html
+reports/*.pdf
+
+# Secrets and credentials - NEVER commit
+.env
+.env.*
+*.key
+*.pem
+secrets/
+credentials/
+**/secrets.*
+**/*_secret*
+**/*_token*
+**/*_key*
+config/local.yaml
+config/secrets.yaml
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Logs
+*.log
+logs/
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+.mypy_cache/
+
+# Build artifacts
+*.zip
+*.tar.gz
+paid_package/

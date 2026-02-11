@@ -1,0 +1,58 @@
+# Synthetic Data Manifest
+# For demonstrating correct time-series splitting - NOT for real trading
+
+name: "synthetic_timeseries"
+description: "Synthetic financial time-series for demonstration purposes"
+version: "1.0.0"
+
+# Schema matches what generate_synthetic_data.py produces
+schema:
+  columns:
+    - name: "date"
+      type: "datetime"
+      format: "YYYY-MM-DD"
+      required: true
+
+    - name: "price"
+      type: "float"
+      description: "Synthetic price (random walk with drift)"
+      required: true
+
+    - name: "returns"
+      type: "float"
+      description: "Daily log returns"
+      required: true
+
+    - name: "volume"
+      type: "integer"
+      description: "Synthetic volume"
+      required: false
+
+expectations:
+  date_range:
+    start: "2020-01-01"
+    end: "2023-12-31"
+  expected_rows: 1000  # ~4 years of daily data
+  frequency: "daily"
+  symbols_count: 1
+
+# Generation parameters (for reproducibility)
+generation:
+  method: "geometric_brownian_motion"
+  params:
+    drift: 0.0001              # Small positive drift
+    volatility: 0.02           # 2% daily volatility
+    initial_price: 100.0
+    random_seed: 12345
+
+# Key point: This is SYNTHETIC data
+# - No real market dynamics
+# - No survivorship bias (single asset)
+# - No publication delays (instant availability)
+# - Purpose: demonstrate splitting mechanics, not train profitable models
+
+notice: |
+  This is SYNTHETIC DATA for educational purposes only.
+  It demonstrates correct temporal splitting and leak prevention.
+  Do NOT use for actual trading decisions.
+  Real markets are far more complex than this simulation.

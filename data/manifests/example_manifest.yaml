@@ -1,0 +1,93 @@
+# Data Manifest: Example Dataset
+# This manifest describes the expected data structure.
+# The actual data is NOT included - users must source their own data.
+
+name: "example_financial_data"
+description: "Example manifest for financial time-series data"
+version: "1.0.0"
+
+# Data schema
+schema:
+  columns:
+    - name: "date"
+      type: "datetime"
+      format: "YYYY-MM-DD"
+      required: true
+
+    - name: "symbol"
+      type: "string"
+      description: "Asset identifier"
+      required: true
+
+    - name: "open"
+      type: "float"
+      description: "Opening price"
+      required: true
+
+    - name: "high"
+      type: "float"
+      description: "High price"
+      required: true
+
+    - name: "low"
+      type: "float"
+      description: "Low price"
+      required: true
+
+    - name: "close"
+      type: "float"
+      description: "Closing price (adjusted)"
+      required: true
+
+    - name: "volume"
+      type: "integer"
+      description: "Trading volume"
+      required: false
+
+# Expected data characteristics
+expectations:
+  date_range:
+    start: "2020-01-01"
+    end: "2023-12-31"
+  expected_rows: 1000  # Approximate
+  symbols_count: 1  # Single asset for this example
+  frequency: "daily"
+
+# Data source hints (user must obtain data themselves)
+source_hints:
+  - "Yahoo Finance (yfinance library)"
+  - "Alpha Vantage API"
+  - "Quandl"
+  - "Your broker's data export"
+
+# Validation rules
+validation:
+  no_future_data: true
+  check_duplicates: true
+  check_missing_dates: true
+  price_sanity:
+    min_price: 0.01
+    max_daily_return: 0.5  # 50% max daily move
+
+# Instructions
+instructions: |
+  To use this manifest:
+  1. Obtain daily OHLCV data from your preferred source
+  2. Format according to the schema above
+  3. Save as CSV or Parquet in your data directory
+  4. Update config to point to your data file
+
+  Example using yfinance:
+  ```python
+  import yfinance as yf
+  data = yf.download("SPY", start="2020-01-01", end="2023-12-31")
+  data.to_csv("data/raw/spy_daily.csv")
+  ```
+
+# Legal notice
+notice: |
+  Users are responsible for:
+  - Obtaining data legally
+  - Respecting data provider terms of service
+  - Ensuring data accuracy
+  - Not redistributing copyrighted data
